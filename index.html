@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JURUTEK — Electrical Engineering Students' Association, FKE UTM</title>
+    <meta
+      name="description"
+      content="JURUTEK is the official student association of the Faculty of Electrical Engineering (FKE) at Universiti Teknologi Malaysia: workshops, industry visits, resources and student clubs."
+    />
+    <meta name="theme-color" content="#050505" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="JURUTEK — Electrical Engineering Students' Association, FKE UTM" />
+    <meta
+      property="og:description"
+      content="Workshops, industry exposure, academic support and career development for every FKE student at UTM."
+    />
+    <meta property="og:image" content="./brand/logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="./brand/bulb.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved theme before the first paint, so dark mode never flashes light.
+      (function () {
+        try {
+          var raw = localStorage.getItem("jurutek-theme");
+          var prefs = raw ? JSON.parse(raw) : null;
+          var mode = prefs && (prefs.mode === "dark" || prefs.mode === "light") ? prefs.mode : "light";
+          var accents = {
+            red: ["#E5504C", "#CE2825", "#FF6B63"],
+            gold: ["#F6A61B", "#9A6500", "#F6A61B"],
+            mono: ["#F5F5F5", "#000000", "#F5F5F5"],
+            blue: ["#7C95FF", "#0055FF", "#8FA6FF"]
+          };
+          // "auto" gives each page its own accent. Keep this in sync with src/theme.ts.
+          var pageAccents = {
+            home: "red",
+            about: "gold",
+            activities: "blue",
+            resources: "red",
+            gallery: "gold",
+            partners: "blue",
+            contact: "red"
+          };
+          var choice = prefs && prefs.v === 2 && (prefs.accent === "auto" || accents[prefs.accent]) ? prefs.accent : "auto";
+          var page = (location.hash || "#home").replace("#", "") || "home";
+          var key = choice === "auto" ? pageAccents[page] || "red" : choice;
+          var accent = accents[key];
+          document.documentElement.dataset.theme = mode;
+          document.documentElement.dataset.accent = key;
+          document.documentElement.style.setProperty("--accent", mode === "dark" ? accent[0] : accent[1]);
+          document.documentElement.style.setProperty("--accent-on-dark", accent[2]);
+        } catch (error) {
+          /* Storage can be blocked; the default light theme still applies. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 40px 24px; font-family: system-ui, sans-serif; max-width: 620px; margin: 0 auto">
+        <h1 style="font-size: 28px; margin-bottom: 12px">JURUTEK</h1>
+        <p style="line-height: 1.6">
+          This site needs JavaScript to show the activity archive and resources. You can still reach
+          the committee at
+          <a href="mailto:jurutek@fke.utm.my">jurutek@fke.utm.my</a>.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
